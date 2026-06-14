@@ -1,0 +1,93 @@
+@font-face {
+	font-family: "Pally";
+	font-display: swap;
+	src:
+		url("/fonts/pally-variable.woff2") format("woff2"),
+		url("/fonts/pally-variable.woff") format("woff");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  background-color: rebeccapurple;
+  font-family: "Pally", system-ui, sans-serif;
+  font-weight: 600;
+  padding-block: 2rem;
+}
+
+.content header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  h1 {
+    color: #fff;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .poster {
+    border-radius: 16px;
+    border: 3px solid #f6e05e;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.4);
+    animation: floating 3s ease-in-out infinite;
+  }
+}
+
+.season {
+  display: flex;
+
+  .season-header {
+    color: #fff;
+  }
+
+  .season-episodes {
+    display: flex;
+  }
+
+  .season-header,
+  .episode {
+    --size: 2rem;
+    width: var(--size);
+    height: var(--size);
+    background: var(--color);
+    display: grid;
+    place-items: center;
+    margin: 2px;
+    border-radius: 25px;
+    corner-shape: squircle;
+  }
+  
+  .rating-0 { --color: #2b0a27 }
+  .rating-1 { --color: #451010 }
+  .rating-2 { --color: #922323 }
+  .rating-3 { --color: #c53030 }
+  .rating-4 { --color: #c53030 }
+  .rating-5 { --color: #c53030 }
+  .rating-6 { --color: #dd6b20 }
+  .rating-7 { --color: #f6e05e; color: #333 }
+  .rating-8 { --color: #48bb78 }
+  .rating-9 { --color: #2f855a }
+  .rating-10 { --color: #4CAF50 }
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
